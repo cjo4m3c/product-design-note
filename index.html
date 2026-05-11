@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>作品集 — 產品設計紀錄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-900: #0F2A4D;
+      --navy-800: #1E4677;
+      --navy-700: #274F86;
+      --navy-600: #2A5598;
+      --blue-500: #3470B5;
+      --blue-400: #5B8AC9;
+      --blue-50:  #F5F8FC;
+      --blue-100: #E8EFF8;
+      --green-600: #009900;
+      --amber-500: #D97706;
+      --red-600:   #B91C1C;
+      --gray-900: #111827;
+      --gray-700: #374151;
+      --gray-600: #4B5563;
+      --gray-500: #6B7280;
+      --gray-400: #9CA3AF;
+      --gray-300: #D1D5DB;
+      --gray-200: #E5E7EB;
+      --gray-100: #F3F4F6;
+      --gray-50:  #F9FAFB;
+      --white: #FFFFFF;
+      --shadow-sm: 0 1px 2px rgba(15,42,77,.06);
+      --shadow-md: 0 6px 20px rgba(15,42,77,.08);
+      --shadow-lg: 0 20px 50px rgba(15,42,77,.12);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--gray-900);
+      background: var(--white);
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.92em; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .container-wide { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 96px 0; position: relative; }
+    section + section { border-top: 1px solid var(--gray-100); }
+    @media (max-width: 768px) { section { padding: 64px 0; } }
+
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand {
+      font-weight: 900; font-size: 16px; color: var(--navy-800);
+      display: flex; align-items: center; gap: 10px;
+      letter-spacing: 0.02em;
+    }
+    .nav-logo { width: 32px; height: 32px; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      color: var(--gray-600); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--navy-700); }
+    @media (max-width: 720px) { .nav-links { display: none; } }
+
+    .hero-personal {
+      padding: 120px 0 100px;
+      background:
+        radial-gradient(900px 500px at 100% 0%, rgba(91,138,201,.14), transparent 60%),
+        radial-gradient(700px 500px at 0% 100%, rgba(42,85,152,.06), transparent 60%),
+        linear-gradient(180deg, var(--white) 0%, var(--blue-50) 100%);
+      overflow: hidden;
+    }
+    .hero-personal .inner {
+      display: grid; grid-template-columns: 1fr 320px;
+      gap: 72px; align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero-personal .inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-personal .avatar-wrap { order: -1; max-width: 260px; }
+    }
+    .hero-personal .eyebrow {
+      display: inline-block; padding: 6px 14px;
+      background: rgba(255,255,255,.7);
+      border: 1px solid var(--blue-100);
+      color: var(--navy-700);
+      font-size: 12px; font-weight: 700;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .hero-personal h1 {
+      font-size: clamp(34px, 5.5vw, 56px);
+      font-weight: 900; line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--navy-900);
+      margin-bottom: 26px;
+    }
+    .hero-personal h1 .accent {
+      background: linear-gradient(90deg, var(--navy-700), var(--blue-500));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-personal .sub {
+      font-size: clamp(16px, 1.8vw, 18px);
+      color: var(--gray-600);
+      max-width: 580px;
+      margin-bottom: 36px;
+      line-height: 1.8;
+    }
+    .hero-personal .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .avatar-wrap {
+      position: relative;
+      aspect-ratio: 1;
+      max-width: 320px;
+      justify-self: end;
+    }
+    @media (max-width: 900px) { .avatar-wrap { justify-self: start; } }
+    .avatar-svg {
+      width: 100%; height: 100%; display: block;
+      filter: drop-shadow(0 20px 40px rgba(42,85,152,.18));
+    }
+    .avatar-svg .ring { animation: rot 28s linear infinite; transform-origin: 200px 200px; }
+    .avatar-svg .ring.r2 { animation-duration: 40s; animation-direction: reverse; }
+    @keyframes rot { to { transform: rotate(360deg); } }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 26px; border-radius: 999px;
+      font-size: 15px; font-weight: 700;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s, background .15s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--navy-700); color: white;
+      box-shadow: 0 6px 20px rgba(42,85,152,.25);
+    }
+    .btn-primary:hover { background: var(--navy-800); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(42,85,152,.32); }
+    .btn-ghost {
+      background: white; color: var(--navy-700);
+      border: 1px solid var(--gray-200);
+    }
+    .btn-ghost:hover { border-color: var(--blue-400); color: var(--navy-800); }
+    .btn .arrow { transition: transform .15s; }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 12px; font-weight: 700;
+      color: var(--blue-500);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 900; letter-spacing: -0.02em;
+      color: var(--navy-900); line-height: 1.25;
+      margin-bottom: 18px;
+    }
+    .section-lead {
+      font-size: 17px; color: var(--gray-600);
+      max-width: 720px; margin-bottom: 56px;
+      line-height: 1.8;
+    }
+
+    .principles {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+    }
+    @media (max-width: 760px) { .principles { grid-template-columns: 1fr; } }
+    .principle {
+      padding: 28px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      background: white; position: relative;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .principle:hover { border-color: var(--blue-400); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .principle .tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; font-weight: 700;
+      color: var(--blue-500); letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+    .principle h3 {
+      font-size: 19px; font-weight: 800;
+      color: var(--navy-900); margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .principle p {
+      font-size: 14.5px; color: var(--gray-600); line-height: 1.7;
+    }
+
+    .works-section { background: var(--blue-50); }
+    .works-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+    }
+    @media (max-width: 800px) { .works-grid { grid-template-columns: 1fr; } }
+    .work-card {
+      background: white; border-radius: var(--radius-md);
+      overflow: hidden; border: 1px solid var(--gray-200);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column;
+    }
+    .work-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--blue-400);
+    }
+    .work-thumb {
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, var(--navy-800), var(--blue-500));
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .work-thumb svg { width: 60%; height: 60%; }
+    .work-body {
+      padding: 24px 26px 28px; flex: 1;
+      display: flex; flex-direction: column;
+    }
+    .work-meta {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      font-size: 12px; color: var(--gray-500);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 12px;
+    }
+    .work-meta .dot { color: var(--gray-300); }
+    .work-card h3 {
+      font-size: 22px; font-weight: 800; color: var(--navy-900);
+      margin-bottom: 10px; letter-spacing: -0.01em;
+    }
+    .work-card p {
+      font-size: 14.5px; color: var(--gray-600); line-height: 1.7;
+      margin-bottom: 18px; flex: 1;
+    }
+    .work-card .cta {
+      font-size: 14px; font-weight: 700;
+      color: var(--navy-700);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .work-card:hover .cta .arrow { transform: translateX(4px); }
+    .work-card .cta .arrow { transition: transform .15s; }
+
+    .work-card.placeholder {
+      background: transparent;
+      border: 2px dashed var(--gray-300);
+      box-shadow: none; cursor: default;
+    }
+    .work-card.placeholder:hover { transform: none; box-shadow: none; border-color: var(--blue-400); }
+    .work-card.placeholder .work-thumb { background: var(--gray-100); color: var(--gray-400); }
+    .work-card.placeholder .work-thumb svg { opacity: .35; }
+    .work-card.placeholder h3 { color: var(--gray-500); }
+    .work-card.placeholder p { color: var(--gray-400); }
+
+    .case-intro { padding: 64px 0 16px; background: white; }
+    .case-intro .label {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; letter-spacing: 0.2em;
+      color: var(--blue-500);
+      padding: 6px 14px;
+      background: var(--blue-50);
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    .case-intro h2 {
+      font-size: clamp(30px, 4.5vw, 44px);
+      font-weight: 900; color: var(--navy-900);
+      letter-spacing: -0.02em; line-height: 1.2;
+    }
+
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+      margin-top: 56px; padding: 32px 0;
+      border-top: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .stat .num {
+      font-size: clamp(26px, 3.5vw, 36px); font-weight: 900;
+      color: var(--navy-700);
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.1;
+    }
+    .stat .label { font-size: 13px; color: var(--gray-500); margin-top: 6px; }
+    @media (max-width: 720px) { .stats-row { grid-template-columns: repeat(2,1fr); gap: 20px; } }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 900px) { .features { grid-template-columns: 1fr; } }
+    .feature {
+      background: white; border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md); padding: 28px;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .feature:hover { border-color: var(--blue-400); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .feature-icon {
+      width: 44px; height: 44px;
+      background: var(--blue-100); color: var(--navy-700);
+      border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; font-size: 22px; font-weight: 900;
+    }
+    .feature h3 { font-size: 18px; font-weight: 700; color: var(--navy-900); margin-bottom: 10px; }
+    .feature p { font-size: 15px; color: var(--gray-600); }
+
+    .demo-wrap { max-width: 1200px; margin: 0 auto; }
+    .browser {
+      background: var(--gray-100);
+      border-radius: 14px 14px 12px 12px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+    .browser-bar {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, #F8FAFC, #EEF2F7);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .browser-dots { display: flex; gap: 7px; }
+    .browser-dots span { width: 12px; height: 12px; border-radius: 50%; }
+    .browser-dots span:nth-child(1) { background: #FF5F57; }
+    .browser-dots span:nth-child(2) { background: #FEBC2E; }
+    .browser-dots span:nth-child(3) { background: #28C840; }
+    .browser-url {
+      flex: 1; margin-left: 10px;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; color: var(--gray-600);
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+    .browser-url .lock { color: var(--green-600); margin-right: 6px; }
+    .browser-frame {
+      position: relative; width: 100%;
+      aspect-ratio: 16 / 10; background: white;
+    }
+    .browser-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .demo-caption { margin-top: 18px; text-align: center; font-size: 14px; color: var(--gray-500); }
+    .demo-caption a { color: var(--navy-700); font-weight: 700; text-decoration: none; }
+    .demo-caption a:hover { text-decoration: underline; }
+    @media (max-width: 720px) { .browser-frame { aspect-ratio: 4 / 5; } }
+
+    .phases { display: grid; gap: 24px; }
+    .phase {
+      display: grid; grid-template-columns: 220px 1fr; gap: 36px;
+      padding: 32px;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      position: relative; overflow: hidden;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .phase:hover { border-color: var(--blue-400); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .phase::before {
+      content: ''; position: absolute;
+      left: 0; top: 0; bottom: 0; width: 4px;
+      background: linear-gradient(180deg, var(--navy-700), var(--blue-500));
+    }
+    .phase-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 56px; font-weight: 900;
+      line-height: 1; color: var(--navy-800);
+      letter-spacing: -0.04em;
+    }
+    .phase-date {
+      font-size: 13px; color: var(--gray-500); font-weight: 600;
+      margin-top: 8px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .phase-body h3 {
+      font-size: 22px; font-weight: 800; color: var(--navy-900);
+      margin-bottom: 8px; letter-spacing: -0.01em;
+    }
+    .phase-body .premise {
+      font-size: 15px; color: var(--blue-500); font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .phase-body p { font-size: 15px; color: var(--gray-700); margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .chip {
+      display: inline-block; padding: 5px 12px;
+      font-size: 13px;
+      background: var(--blue-50); color: var(--navy-700);
+      border-radius: 999px; font-weight: 500;
+    }
+    .chip.amber { background: #FEF3C7; color: #92400E; }
+    .chip.green { background: #DCFCE7; color: #166534; }
+    @media (max-width: 720px) {
+      .phase { grid-template-columns: 1fr; gap: 16px; padding: 24px; }
+      .phase-num { font-size: 44px; }
+    }
+
+    .deck { background: var(--blue-50); }
+    .decisions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    @media (max-width: 800px) { .decisions { grid-template-columns: 1fr; } }
+    .decision {
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 32px;
+      border: 1px solid var(--gray-200);
+      position: relative; overflow: hidden;
+    }
+    .decision-num {
+      position: absolute; top: 20px; right: 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 64px; font-weight: 900;
+      color: var(--blue-100);
+      line-height: 1; letter-spacing: -0.05em;
+    }
+    .decision h3 {
+      font-size: 19px; font-weight: 800; color: var(--navy-900);
+      margin-bottom: 14px; position: relative;
+    }
+    .decision p { font-size: 15px; color: var(--gray-700); margin-bottom: 14px; position: relative; }
+    .decision .quote {
+      font-size: 14px; color: var(--gray-600);
+      border-left: 3px solid var(--blue-400);
+      padding: 8px 14px;
+      background: var(--gray-50);
+      border-radius: 0 6px 6px 0;
+      font-style: italic;
+    }
+    .decision-snippet {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      background: var(--navy-900); color: #B5D8FF;
+      padding: 10px 14px; border-radius: 6px;
+      margin-top: 12px;
+      overflow-x: auto; white-space: nowrap;
+    }
+    .decision-snippet .ok { color: #86EFAC; }
+    .decision-snippet .ng { color: #FCA5A5; }
+
+    .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 800px) { .impact-grid { grid-template-columns: 1fr; } }
+    .impact-card {
+      padding: 32px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gray-200);
+    }
+    .impact-card.before { background: var(--gray-50); }
+    .impact-card.after {
+      background: linear-gradient(135deg, var(--navy-800), var(--blue-500));
+      color: white; border: none;
+    }
+    .impact-card h3 {
+      font-size: 13px; font-weight: 800;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 20px; opacity: 0.85;
+    }
+    .impact-card.before h3 { color: var(--gray-500); }
+    .impact-card.after h3 { color: white; }
+    .impact-list { list-style: none; }
+    .impact-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid;
+      display: flex; align-items: start; gap: 12px;
+      font-size: 15px; line-height: 1.6;
+    }
+    .impact-card.before .impact-list li { border-color: var(--gray-200); color: var(--gray-700); }
+    .impact-card.after .impact-list li { border-color: rgba(255,255,255,.15); color: white; }
+    .impact-list li:last-child { border-bottom: none; }
+    .impact-list .marker {
+      flex-shrink: 0; width: 22px; height: 22px;
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 900; margin-top: 2px;
+    }
+    .impact-card.before .marker { background: var(--gray-200); color: var(--gray-500); }
+    .impact-card.after .marker { background: rgba(255,255,255,.18); color: white; }
+
+    .stakeholders {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 20px;
+      margin-top: 40px;
+    }
+    @media (max-width: 800px) { .stakeholders { grid-template-columns: 1fr; } }
+    .stakeholder {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: white;
+      border: 1px solid var(--gray-200);
+    }
+    .stakeholder-role {
+      display: inline-block;
+      font-size: 12px; font-weight: 700;
+      padding: 4px 10px;
+      background: var(--blue-100); color: var(--navy-700);
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .stakeholder h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--navy-900); }
+    .stakeholder p { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+
+    .next-section { padding: 96px 0; text-align: center; }
+    .next-card {
+      max-width: 720px; margin: 0 auto;
+      padding: 56px 32px;
+      border: 2px dashed var(--gray-300);
+      border-radius: var(--radius-lg);
+      background: var(--gray-50);
+    }
+    .next-card .dot-pulse {
+      display: inline-flex;
+      width: 10px; height: 10px;
+      background: var(--blue-400);
+      border-radius: 50%;
+      margin-right: 8px;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: .3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+    .next-card .ribbon {
+      display: inline-flex; align-items: center;
+      font-size: 12px; font-weight: 700;
+      color: var(--blue-500);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .next-card h3 {
+      font-size: 26px; font-weight: 800;
+      color: var(--gray-700);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .next-card p {
+      font-size: 15px; color: var(--gray-500);
+      max-width: 500px; margin: 0 auto;
+    }
+
+    footer {
+      padding: 48px 0 36px;
+      background: var(--navy-900);
+      color: rgba(255,255,255,.6);
+      text-align: center;
+      font-size: 13px;
+    }
+    footer .sig {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      opacity: 0.5;
+      margin-bottom: 10px;
+    }
+    footer .name-slot { font-size: 14px; color: rgba(255,255,255,.85); font-weight: 500; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <svg class="nav-logo" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18" stroke="url(#g1)" stroke-width="2" fill="none"/>
+        <circle cx="20" cy="20" r="6" fill="url(#g1)"/>
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="40" y2="40">
+            <stop offset="0" stop-color="#274F86"/>
+            <stop offset="1" stop-color="#5B8AC9"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>作品紀錄</span>
+    </div>
+    <div class="nav-links">
+      <a href="#about">關於</a>
+      <a href="#works">作品</a>
+      <a href="#flowsprite">案例</a>
+      <a href="#next">下一步</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero-personal">
+  <div class="container">
+    <div class="inner">
+      <div>
+        <span class="eyebrow">A Product Design Journal</span>
+        <h1>
+          做<span class="accent">產品</span>的方式，<br/>
+          比較像是<span class="accent">先把規則想清楚</span>
+        </h1>
+        <p class="sub">
+          這裡紀錄我做過的產品，以及背後每一個取捨。
+          我相信「規格 &gt; 彈性」、「同一份資料、多種視圖」，
+          也相信「砍掉重做」跟「保留底層」之間的拿捏，
+          才是設計的真正功課。
+        </p>
+        <div class="actions">
+          <a href="#works" class="btn btn-primary">看作品 <span class="arrow">→</span></a>
+          <a href="#about" class="btn btn-ghost">看我怎麼想事情</a>
+        </div>
+      </div>
+      <div class="avatar-wrap">
+        <svg class="avatar-svg" viewBox="0 0 400 400" fill="none">
+          <defs>
+            <linearGradient id="grad-main" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1E4677"/>
+              <stop offset="1" stop-color="#5B8AC9"/>
+            </linearGradient>
+            <linearGradient id="grad-soft" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#E8EFF8"/>
+              <stop offset="1" stop-color="#F5F8FC"/>
+            </linearGradient>
+            <radialGradient id="grad-core" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#5B8AC9"/>
+              <stop offset="1" stop-color="#1E4677"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="190" fill="url(#grad-soft)"/>
+          <g class="ring r2">
+            <circle cx="200" cy="200" r="170" stroke="#5B8AC9" stroke-width="1" fill="none" stroke-dasharray="2 8" opacity="0.5"/>
+            <circle cx="200" cy="30" r="5" fill="#3470B5"/>
+            <circle cx="370" cy="200" r="3" fill="#3470B5" opacity="0.6"/>
+            <circle cx="200" cy="370" r="4" fill="#3470B5" opacity="0.8"/>
+            <circle cx="30" cy="200" r="3" fill="#3470B5" opacity="0.6"/>
+          </g>
+          <g class="ring">
+            <circle cx="200" cy="200" r="130" stroke="#274F86" stroke-width="1.5" fill="none" opacity="0.4"/>
+            <rect x="195" y="65" width="10" height="10" fill="#274F86"/>
+            <rect x="325" y="195" width="10" height="10" fill="#274F86" opacity="0.7" transform="rotate(45 330 200)"/>
+            <rect x="195" y="325" width="10" height="10" fill="#274F86" opacity="0.7"/>
+            <rect x="65" y="195" width="10" height="10" fill="#274F86" opacity="0.7" transform="rotate(45 70 200)"/>
+          </g>
+          <g opacity="0.55">
+            <line x1="130" y1="160" x2="180" y2="160" stroke="#274F86" stroke-width="2"/>
+            <line x1="220" y1="160" x2="270" y2="160" stroke="#274F86" stroke-width="2"/>
+            <line x1="180" y1="240" x2="270" y2="240" stroke="#274F86" stroke-width="2"/>
+            <rect x="110" y="148" width="20" height="24" fill="white" stroke="#274F86" stroke-width="2"/>
+            <rect x="180" y="148" width="40" height="24" fill="white" stroke="#274F86" stroke-width="2"/>
+            <polygon points="270,160 285,148 300,160 285,172" fill="white" stroke="#274F86" stroke-width="2"/>
+            <rect x="160" y="228" width="20" height="24" fill="white" stroke="#274F86" stroke-width="2"/>
+            <circle cx="285" cy="240" r="12" fill="white" stroke="#274F86" stroke-width="2"/>
+          </g>
+          <circle cx="200" cy="200" r="36" fill="url(#grad-core)"/>
+          <circle cx="200" cy="200" r="36" stroke="white" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="container">
+    <span class="section-eyebrow">01 — 我怎麼想事情</span>
+    <h2 class="section-title">四條工作中反覆出現的原則</h2>
+    <p class="section-lead">
+      這些不是抽象信念，是做完一個產品之後從 changelog 裡長出來的東西。每一條都有具體場景在背後。
+    </p>
+    <div class="principles">
+      <div class="principle reveal">
+        <div class="tag">PRINCIPLE 01</div>
+        <h3>規格 &gt; 彈性</h3>
+        <p>給使用者「想怎麼寫就怎麼寫」會在跨團隊、跨時間軸上爆炸。我比較傾向把寫法收成 enum、訂規則 —— 一開始委屈、長期省事。</p>
+      </div>
+      <div class="principle reveal">
+        <div class="tag">PRINCIPLE 02</div>
+        <h3>一份資料、多種視圖</h3>
+        <p>不同角色不該看到不同的資料，而是同一份資料的不同切面。流程圖看乾淨、編輯器看完整、Excel 看詳實 —— SOT 永遠只有一個。</p>
+      </div>
+      <div class="principle reveal">
+        <div class="tag">PRINCIPLE 03</div>
+        <h3>砍掉重做也是好取捨</h3>
+        <p>修不好的功能砍掉是 OK 的。但底層的設計值得保留 —— 也許之後又會用上。難的是判斷「現在不要、未來可能要」的界線。</p>
+      </div>
+      <div class="principle reveal">
+        <div class="tag">PRINCIPLE 04</div>
+        <h3>Changelog 是作品的一部分</h3>
+        <p>引用使用者原話當錨點、每個決策留下脈絡。作品最終呈現的不是結果，而是 reasoning —— 為什麼選這個、為什麼不選那個。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="works" class="works-section">
+  <div class="container">
+    <span class="section-eyebrow">02 — 作品總覽</span>
+    <h2 class="section-title">目前公開的紀錄</h2>
+    <p class="section-lead">
+      下面是我目前願意攤開來談的案例。點進去會看到完整脈絡 —— 做了什麼、為什麼這樣做、對使用者的工作流影響在哪。
+    </p>
+    <div class="works-grid">
+      <a href="#flowsprite" class="work-card">
+        <div class="work-thumb">
+          <svg viewBox="0 0 240 150" fill="none">
+            <rect x="10" y="10" width="220" height="130" rx="6" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)"/>
+            <line x1="60" y1="10" x2="60" y2="140" stroke="rgba(255,255,255,0.18)"/>
+            <text x="35" y="80" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-size="9" font-family="sans-serif">Role</text>
+            <circle cx="80" cy="50" r="8" fill="white" opacity="0.9"/>
+            <rect x="105" y="40" width="38" height="20" rx="3" fill="white" opacity="0.85"/>
+            <polygon points="170,50 182,38 194,50 182,62" fill="white" opacity="0.85"/>
+            <line x1="88" y1="50" x2="105" y2="50" stroke="white" stroke-width="1.5" opacity="0.7"/>
+            <line x1="143" y1="50" x2="170" y2="50" stroke="white" stroke-width="1.5" opacity="0.7"/>
+            <rect x="105" y="100" width="38" height="20" rx="3" fill="white" opacity="0.65"/>
+            <line x1="182" y1="62" x2="143" y2="110" stroke="white" stroke-width="1.5" opacity="0.7"/>
+            <circle cx="218" cy="50" r="8" stroke="white" stroke-width="2" fill="none" opacity="0.9"/>
+            <line x1="194" y1="50" x2="210" y2="50" stroke="white" stroke-width="1.5" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-meta">
+            <span>2026 / 03 – 現在</span>
+            <span class="dot">·</span>
+            <span>Product Design</span>
+            <span class="dot">·</span>
+            <span>200+ PRs</span>
+          </div>
+          <h3>FlowSprite — 為流程設計建立規格</h3>
+          <p>把 BPMN 泳道流程圖工具從「能畫」改造成「有規格」。Excel 雙向、智慧路由、即時違規檢核，七個月的設計演進與取捨。</p>
+          <span class="cta">查看案例 <span class="arrow">→</span></span>
+        </div>
+      </a>
+      <div class="work-card placeholder">
+        <div class="work-thumb">
+          <svg viewBox="0 0 240 150" fill="none">
+            <rect x="20" y="20" width="200" height="110" rx="6" stroke="rgba(255,255,255,0.4)" stroke-dasharray="4 4" fill="none"/>
+            <circle cx="120" cy="75" r="22" stroke="rgba(255,255,255,0.45)" stroke-width="2" fill="none"/>
+            <text x="120" y="79" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="20" font-family="sans-serif">?</text>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-meta">
+            <span>TBD</span>
+            <span class="dot">·</span>
+            <span>正在醞釀</span>
+          </div>
+          <h3>下一個案例</h3>
+          <p>還在進行中，預計近期更新。如果想知道目前我在思考什麼，往下滑也可以看到 FlowSprite 完整脈絡。</p>
+          <span class="cta" style="color: var(--gray-400);">Coming Soon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flowsprite" class="case-intro">
+  <div class="container">
+    <span class="label">CASE STUDY 01</span>
+    <h2>FlowSprite — 把「畫流程圖」<br/>從自由發揮變成有規格</h2>
+    <p class="section-lead" style="margin-top: 18px;">
+      一個 BPMN 泳道流程圖設計工具。在七個月內、超過 200 個 PR 的迭代中，
+      從一張白紙演進為帶有命名語法、智慧路由、雙向 Excel I/O、即時違規檢核的完整設計系統。
+    </p>
+    <div class="stats-row">
+      <div class="stat"><div class="num">200+</div><div class="label">PRs 累積迭代</div></div>
+      <div class="stat"><div class="num">7</div><div class="label">個月演進</div></div>
+      <div class="stat"><div class="num">5</div><div class="label">條核心業務規則</div></div>
+      <div class="stat"><div class="num">7</div><div class="label">視圖一致性保證</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <span class="section-eyebrow">FlowSprite · 03 — 這是什麼</span>
+    <h2 class="section-title">讓流程圖「畫得對」，而不只是「畫得出來」</h2>
+    <p class="section-lead">
+      傳統流程圖工具給的是畫布與圖形，剩下都靠人。FlowSprite 改變方向：先把規則訂死，再讓系統幫忙把規則套上。
+    </p>
+    <div class="features">
+      <div class="feature reveal">
+        <div class="feature-icon">⊙</div>
+        <h3>BPMN 規範內建</h3>
+        <p>10 種流程連接類型、3 種閘道（XOR / AND / OR）、開始/結束事件、子流程調用、外部關係人互動，全部對應國際 BPMN 標準。</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">⇄</div>
+        <h3>Excel 雙向同步</h3>
+        <p>流程圖 ↔ 任務表格 ↔ Excel 三者隨時一致。業務寫 Excel、工程師看流程圖、主管 review 表格 —— 永遠是同一份資料。</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">⚡</div>
+        <h3>智慧連線與檢核</h3>
+        <p>線怎麼走系統算；想拖去違反規則的位置會即時紅字提示；存檔前自動檢查結構合不合法。Review 從會議移到編輯當下。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--gray-50);">
+  <div class="container-wide">
+    <span class="section-eyebrow">FlowSprite · 04 — 實際操作</span>
+    <h2 class="section-title">下面的視窗就是正式產品，可以直接互動</h2>
+    <p class="section-lead">
+      載入後可試：點任務看右側 Drawer、拖曳改順序、右上角「Excel 下載」匯出表格、「規則說明」看完整設計規範。
+    </p>
+    <div class="demo-wrap">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url"><span class="lock">●</span>cjo4m3c.github.io/FlowSprite/</div>
+        </div>
+        <div class="browser-frame">
+          <iframe
+            src="https://cjo4m3c.github.io/FlowSprite/"
+            title="FlowSprite Live Demo"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups"></iframe>
+        </div>
+      </div>
+      <p class="demo-caption">
+        嵌入若無法載入，可<a href="https://cjo4m3c.github.io/FlowSprite/" target="_blank" rel="noopener">在新分頁開啟</a>。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <span class="section-eyebrow">FlowSprite · 05 — 演進路徑</span>
+    <h2 class="section-title">五個階段、五個策略命題</h2>
+    <p class="section-lead">
+      每一段時間都有一個問題在驅動，不是「做了什麼」而是「為什麼那個時間點要做這件事」。
+    </p>
+    <div class="phases">
+      <div class="phase reveal">
+        <div>
+          <div class="phase-num">01</div>
+          <div class="phase-date">2026 / 03 – 04 初</div>
+        </div>
+        <div class="phase-body">
+          <h3>從零到一：先把這件事做完</h3>
+          <div class="premise">命題：讓不會 BPMN 的人，靠精靈表單就能交出合規流程圖</div>
+          <p>建立四步精靈、Dashboard、localStorage 持久化、GitHub Pages 自動部署。匯出格式從 VSDX 改為 Draw.io —— 第一個分水嶺：放棄 Visio 相容、擁抱開放格式。</p>
+          <p>同期立下「必須有開始/結束事件、連通性、完整性」三條強制驗證 —— 後來所有業務規則的種子。</p>
+          <div class="chips">
+            <span class="chip">React + Vite + Tailwind</span>
+            <span class="chip">Draw.io 匯出</span>
+            <span class="chip">Wizard 表單</span>
+            <span class="chip">三大強制驗證</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div>
+          <div class="phase-num">02</div>
+          <div class="phase-date">2026 / 04 / 09 – 22</div>
+        </div>
+        <div class="phase-body">
+          <h3>建立規範：BPMN 合規 + Excel I/O</h3>
+          <div class="premise">命題：工具的價值不在「畫」，而在「規則」</div>
+          <p>10 種流程設定收成單一下拉選單（杜絕自由文字）、引入三種 BPMN 閘道、開放 Excel 雙向同步、L3/L4 編號規則改為「-」分隔。</p>
+          <p>關鍵：三組共用 anchor 的後綴系統 <code>_g</code>（閘道）/ <code>_s</code>（子流程）/ <code>_e</code>（外部關係人）—— 產品最深的命名語法護城河。</p>
+          <div class="chips">
+            <span class="chip">10 種流程設定 enum</span>
+            <span class="chip">BPMN 3 閘道</span>
+            <span class="chip">_g / _s / _e 後綴</span>
+            <span class="chip">Excel 雙向 I/O</span>
+            <span class="chip green">3 大連線規則</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div>
+          <div class="phase-num">03</div>
+          <div class="phase-date">2026 / 04 / 22 – 25</div>
+        </div>
+        <div class="phase-body">
+          <h3>智慧連線：從「能畫」到「畫得好懂」</h3>
+          <div class="premise">命題：視覺整潔 &gt; 路徑最短</div>
+          <p>Hover 高亮方向色分流、跨閘道 corridor 衝突偵測、多條件端點分散、迴圈返回走下方 corridor 與正向流區隔、橫向 sticky 角色 header。</p>
+          <p>重要決策：流程圖只顯示 L3/L4 正式編號，後綴全部隱藏。編輯器看完整、流程圖看乾淨 —— 同一份資料、兩種使用情境。</p>
+          <div class="chips">
+            <span class="chip">Hover 方向色</span>
+            <span class="chip">Corridor 衝突偵測</span>
+            <span class="chip">編號分層展示</span>
+            <span class="chip">Sticky 角色 header</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div>
+          <div class="phase-num">04</div>
+          <div class="phase-date">2026 / 04 / 27 – 30</div>
+        </div>
+        <div class="phase-body">
+          <h3>編輯器大改造：從工具到協作平台</h3>
+          <div class="premise">命題：互動模式重構，不是改 bug 是換骨</div>
+          <p>Drawer + ContextMenu + hover tooltip + 拖曳線條 drop indicator 的全新編輯介面；拖曳直接改連線（覆寫端點、換目標）；即時違規紅高亮、override 視覺指示。</p>
+          <p>HTML5 drag 三次都修不好 → 砍掉改 ▲▼ 按鈕。同期完成外部關係人元件、閘道支援 N 條分支。</p>
+          <div class="chips">
+            <span class="chip">Drawer + ContextMenu</span>
+            <span class="chip">拖曳改連線</span>
+            <span class="chip">即時違規檢核</span>
+            <span class="chip">外部關係人元件</span>
+            <span class="chip amber">HTML5 drag 砍掉重做</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div>
+          <div class="phase-num">05</div>
+          <div class="phase-date">2026 / 05 / 06 – 現在</div>
+        </div>
+        <div class="phase-body">
+          <h3>走向組織標準：自然語言進、完整模型出</h3>
+          <div class="premise">命題：使用者寫自然語言，系統推導完整模型</div>
+          <p>閘道分支可以直接寫「調用子流程 X-Y-Z」，系統自動補對應 <code>_s</code> 元件 —— 使用者不再需要懂後綴規則。routing 升級正式 ship。Excel 匯入提醒詞彙統一。</p>
+          <p>同期把所有超過 15KB 的大檔（FlowEditor 43KB、DiagramRenderer 44KB、layout 58KB）全數模組化拆檔。</p>
+          <div class="chips">
+            <span class="chip green">自動補 _s 子流程</span>
+            <span class="chip">Routing 正式 ship</span>
+            <span class="chip">業務規格 SOT 文件</span>
+            <span class="chip">模組化拆檔</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="deck">
+  <div class="container">
+    <span class="section-eyebrow">FlowSprite · 06 — 核心設計決策</span>
+    <h2 class="section-title">五個塑造產品 DNA 的決定</h2>
+    <p class="section-lead">這些不是技術選型，是產品哲學。每一條都有當下取捨的理由、也有被驗證過的結果。</p>
+    <div class="decisions">
+      <div class="decision reveal">
+        <div class="decision-num">01</div>
+        <h3>命名語法 — 一套貫穿所有視圖的 ID 系統</h3>
+        <p>L3/L4 編號統一用「-」分隔，三組後綴各司其職但<strong>共用 anchor</strong>（不重置順號）。</p>
+        <div class="decision-snippet">
+          <span class="ok">1-2-3-1</span>　<span class="ok">1-2-3-1_g</span>　<span class="ok">1-2-3-1_s</span>　<span class="ok">1-2-3-1_e</span>　<span class="ng">×</span> 1.2.3.1
+        </div>
+        <p class="quote">編號規則變更只改 <code>taskDefs.js</code> 這幾個常數 —— 一個語法，貫穿流程圖、編輯器、表格、Excel、localStorage 五個層。</p>
+      </div>
+      <div class="decision reveal">
+        <div class="decision-num">02</div>
+        <h3>分層展示 — 同一份資料、三種情境</h3>
+        <p>流程圖顯示乾淨編號、編輯器顯示完整編號、Excel 顯示詳實全欄。SOT 是 <code>displayLabels</code>，由系統推導，不靠手寫。</p>
+        <p>結果：業務不必懂 <code>_g</code> 是什麼，工程師需要時依然能看完整 ID 對應結構。</p>
+        <p class="quote">不同角色看到的是同一份資料的不同切面，而不是不同的資料。</p>
+      </div>
+      <div class="decision reveal">
+        <div class="decision-num">03</div>
+        <h3>兩層儲存檢核 — Blocking vs Warning</h3>
+        <p><strong>Blocking</strong>：結構不合法（缺開始/結束、連通破損）→ 直接擋儲存。<strong>Warning</strong>：可商榷的（多 start、線交叉）→ Modal 由使用者決定。</p>
+        <p>把「規則」分成「不可違反」與「需要解釋」兩類，系統不替使用者決定，但會逼使用者意識到問題。</p>
+        <p class="quote">守住底線、給出空間。</p>
+      </div>
+      <div class="decision reveal">
+        <div class="decision-num">04</div>
+        <h3>從「自由輸入」收斂到「enum 下拉」</h3>
+        <p>10 種流程設定、3 種閘道、元件類型 —— 全部收成下拉選單。早期允許自由輸入，但 Excel 匯入會炸開來。決定全面收斂。</p>
+        <p>犧牲：使用者寫法上的彈性。換來：跨團隊一致、可機器解析、可雙向同步。</p>
+        <p class="quote">產品的價值在於規則而不是彈性 —— 想清楚這件事後，所有設計都跟著改。</p>
+      </div>
+      <div class="decision reveal" style="grid-column: 1 / -1;">
+        <div class="decision-num">05</div>
+        <h3>敢於砍掉重做的工程審美</h3>
+        <p>HTML5 drag 三次都修不好 → 改 <strong>▲▼ 按鈕</strong>，反而更直覺、bug 歸零。Merge 連線型手動分類 → 改自動偵測 + 衍生文字，三種類型一夜消失。「錯落排列」實驗未確定 → UI 按鈕先隱藏、底層保留。</p>
+        <p class="quote">維護一套硬要修不好的方案是技術負債；砍掉重做才是好的取捨。但底層留著，因為「也許之後又會用上」。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <span class="section-eyebrow">FlowSprite · 07 — 工作流衝擊</span>
+    <h2 class="section-title">流程設計這件事，被重新分工了</h2>
+    <p class="section-lead">
+      以前是「會畫圖的人」做完整件事；現在每個角色都能在自己擅長的環節貢獻，匯流到同一份資料。
+    </p>
+    <div class="impact-grid">
+      <div class="impact-card before">
+        <h3>過去：靠人工拼接</h3>
+        <ul class="impact-list">
+          <li><span class="marker">×</span><div>BA 在 Word/Excel 寫 SOP；工程師再轉成 Visio/Draw.io，<strong>兩邊永遠對不上</strong></div></li>
+          <li><span class="marker">×</span><div>連線怎麼走全靠手感，<strong>每個人畫得不一樣</strong>，沒有共識的「對的畫法」</div></li>
+          <li><span class="marker">×</span><div>規則違反要靠 review 會議才會被發現，<strong>來回三輪很常見</strong></div></li>
+          <li><span class="marker">×</span><div>編號靠手寫，調整順序時要<strong>手動重排所有 ID</strong>，常出錯</div></li>
+          <li><span class="marker">×</span><div>BPMN 標準各家解讀，<strong>跨團隊看不懂彼此的圖</strong></div></li>
+        </ul>
+      </div>
+      <div class="impact-card after">
+        <h3>現在：規則內建、自動同步</h3>
+        <ul class="impact-list">
+          <li><span class="marker">✓</span><div>BA 在 Excel 維護任務、工程師看流程圖討論、PM 看表格 review —— <strong>三者隨時一致</strong></div></li>
+          <li><span class="marker">✓</span><div>連線由演算法統一計算，<strong>Corridor 衝突偵測自動避讓</strong>，視覺一致</div></li>
+          <li><span class="marker">✓</span><div>違規當下紅高亮、存檔前 Modal 提醒，<strong>把 review 提早到編輯時</strong></div></li>
+          <li><span class="marker">✓</span><div>編號由 <code>displayLabels</code> 系統推導，<strong>拖曳排序自動重編</strong>，零手工</div></li>
+          <li><span class="marker">✓</span><div>10 種連接 + 3 種閘道對齊國際 BPMN，<strong>跨團隊讀同一套語言</strong></div></li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="font-size: 22px; font-weight: 800; color: var(--navy-900); margin-top: 64px; margin-bottom: 8px;">不同角色如何受益</h3>
+    <p style="color: var(--gray-600); font-size: 15px;">同一個工具，三種人各自被解放出一段時間。</p>
+    <div class="stakeholders">
+      <div class="stakeholder reveal">
+        <span class="stakeholder-role">業務分析師</span>
+        <h4>不必再學 BPMN 符號</h4>
+        <p>在 Excel 寫任務、寫「條件分支至 X」這類自然語言，系統自動產出合規流程圖。匯入失敗時提示是「建議確認」而不是「錯誤」。</p>
+      </div>
+      <div class="stakeholder reveal">
+        <span class="stakeholder-role">流程設計者</span>
+        <h4>不必再跟線條較勁</h4>
+        <p>智慧路由處理 90% 的連線案例；剩下 10% 用拖曳覆寫，違規即時提示。專注在「流程合不合理」而不是「線好不好看」。</p>
+      </div>
+      <div class="stakeholder reveal">
+        <span class="stakeholder-role">主管 / Reviewer</span>
+        <h4>不必開審圖會議</h4>
+        <p>規則違反在存檔前已被擋；可商榷部分有 Warning Modal 記錄決策。Review 從「找錯」變成「確認方向」。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="next" class="next-section">
+  <div class="container">
+    <div class="next-card">
+      <div class="ribbon"><span class="dot-pulse"></span>COMING NEXT</div>
+      <h3>下一個案例正在進行中</h3>
+      <p>還沒到可以攤開講的時候。等內容夠成形，會用同樣的方式紀錄 —— 為什麼做、做了哪些取捨、對使用者帶來什麼改變。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="sig">— PRODUCT DESIGN JOURNAL —</div>
+    <div class="name-slot">© 2026</div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
